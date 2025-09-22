@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <link th:href="@{/css/style.css}" rel="styleSheet">
+    <title>TOP</title>
+</head>
+<div class="header-contents">
+    <h1>匿名掲示板</h1>
+</div>
+<div class="main-contents">
+    <a href="/new">
+        <button class="new-button" type="button">新規投稿</button>
+    </a>
+    <div class="message-icon" th:each="content : ${contents}">
+        <div>
+            ID : <span th:text="${content.id}"/>
+        </div>
+        <div class="text">
+            投稿 : <span th:text="${content.content}">
+        </div>
+        <div class = "delete_button">
+            <form th:action="@{/delete/{id}(id=${content.id})}" th:method="delete">
+                <input type="submit" value="削除">
+            </form>
+        </div>
+
+        <div class="edit-button">
+            <a th:href="@{/edit/{id}(id=${content.id})}">
+                <input type="button" value="編集">
+            </a>
+        </div>
+
+        <!--コメント入力欄、入力ボタン-->
+        <div class="reply-form-area">
+            <form th:action="@{/comment/{reportId}(reportId=${content.id})}" method="post">
+                <textarea name="comment" cols="" rows="5" class="reply"></textarea><br />
+                <button type="submit">送信</button>
+            </form>
+        </div>
+        <!-- コメント一覧 -->
+        <div class="comment-icon" th:each="comment : ${comments}">
+            <div th:if="${comment.reportId} == ${content.id}">
+                <div class="text">
+                    <pre th:text="${comment.comment}"></pre>
+                </div>
+                <div class="comment-edit-button">
+                    <a th:href="@{comment/edit/{id}(id=${comment.id})}">
+                        <input type="button" value="編集">
+                    </a>
+                </div>
+                <div class="date">
+                    <span th:text="${#temporals.format(comment.createdDate, 'yyyy/MM/dd HH:mm:ss')}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
